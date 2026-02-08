@@ -1,0 +1,134 @@
+<div class="heading">
+
+<h1 class="text-center">Bank Loan Management System</h1>
+
+</div>
+
+<div class="row">
+  <div class="col-sm-6">
+    <div class="card">
+      <div class="card-body">
+
+          <h2 class="text-center">Add customer loan</h2>
+
+      <label>Customer Name
+      <input type="text"[(ngModel)]="name" placeholder="Enter name">
+    </label>
+    <br>
+
+ 
+    <label>Loan Amount
+      <input type="number"
+             [(ngModel)]="loanAmount"
+             placeholder="Enter amount">
+    </label>
+
+    <br>
+
+    <label>Loan Type
+      <input type="text"
+             [(ngModel)]="loanType"
+             placeholder="Enter loan type">
+    </label>
+
+    <br>
+
+    <label>Interest %
+      <input type="number"
+             [(ngModel)]="interestRate"
+             placeholder="Enter rate of interest">
+    </label>
+
+    <br>
+
+    <label>Tenure in Years
+      <input type="number"
+             [(ngModel)]="tenure"
+             placeholder="Enter Tenure">
+    </label>
+
+    <br>
+
+    <label>Date
+      <input type="date"
+             [(ngModel)]="date"
+             placeholder="Enter Date">
+    </label>
+
+	<br>
+
+    <button class="btn btn-primary mb-2" (click)="addCustomer()">Add Record</button>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div class="col-sm-6">
+<div class="card">
+  <div class="card-body">
+
+    <h2>Customer Loan Records</h2>
+    <p>Total Records: {{ customers.length }}</p>
+
+<button class="btn btn-success" (click)="exportToExcel()">Export to Excel</button>
+
+    <div class="table-responsive">
+<br>
+      <table class="table table-bordered table-sm align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Loan Type</th>
+            <th>Interest Rate</th>
+            <th>Tenure</th>
+	    <th>Date(YEAR/MONTH/DATE)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let c of customers; let i = index">
+
+            <ng-container *ngIf="!c.isEditing">
+              <td>{{ c.name }}</td>
+              <td>{{ c.loanAmount }}</td>
+              <td>{{ c.loanType }}</td>
+              <td>{{ c.interestRate }}</td>
+              <td>{{ c.tenure }}</td>
+	      <td>{{ c.date }}</td>
+              
+<td>
+                <button class="btn btn-sm btn-danger me-1" (click)="deleteCustomer(i)"><b>Delete</b></button>
+                <button class="btn btn-sm btn-warning" (click)="editCustomer(i)"><b>Edit</b></button>
+              </td>
+            </ng-container>
+
+            <ng-container *ngIf="c.isEditing">
+              <td><input class="form-control form-control-sm" [(ngModel)]="c.name"></td>
+              <td><input class="form-control form-control-sm" type="number" 				[(ngModel)]="c.loanAmount"></td>
+              <td><input class="form-control form-control-sm" [(ngModel)]="c.loanType"></td>
+              <td><input class="form-control form-control-sm" type="number" [(ngModel)]="c.interestRate"></td>
+              <td><input class="form-control form-control-sm" type="number" 				[(ngModel)]="c.tenure"></td>
+	
+	      <td><input class="form-control form-control-sm" type="text" 				[(ngModel)]="c.date"></td>
+
+
+              <td>
+                <button class="btn btn-sm btn-success me-1" (click)="saveCustomer(i)">Save</button>
+                <button class="btn btn-sm btn-secondary" (click)="cancelEdit(i)">Cancel</button>
+              </td>
+            </ng-container>
+
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+</div>
+
+
+
